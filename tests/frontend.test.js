@@ -19,7 +19,7 @@ test('Frontend pages, client ES modules, and static CSS are served', async () =>
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
 
   try {
-    for (const p of ['/', '/vaults.html', '/encrypt.html', '/decrypt.html', '/client/flows/encryptFlow.js', '/static/css3.css']) {
+    for (const p of ['/', '/vaults.html', '/encrypt.html', '/decrypt.html', '/client/flows/encryptFlow.js', '/styles/tokens.css', '/styles/components.css']) {
       const res = await fetch(`${baseUrl}${p}`);
       assert.equal(res.status, 200, `Expected 200 for ${p}`);
     }

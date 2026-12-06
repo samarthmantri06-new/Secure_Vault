@@ -15,7 +15,6 @@ export function createApp({ config, userRepo, vaultRepo, accessRepo, historyRepo
   app.use(createSessionMiddleware(config));
 
   app.use('/client', express.static(path.resolve('client')));
-  app.use('/static', express.static(path.resolve('static')));
   app.use(express.static(path.resolve('public')));
 
   app.use('/api/auth', createAuthRoutes({ userRepo }));
