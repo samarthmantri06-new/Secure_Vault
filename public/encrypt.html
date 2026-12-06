@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Encrypt</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+</head>
+<body class="page-encrypt">
+  <nav>
+    <section class="logo"><a href="/">SecureVault</a></section>
+    <section class="nav-links" id="nav-links"></section>
+  </nav>
+  <section id="upload-section">
+    <h1>Encrypt Files</h1>
+    <p class="subtitle">Encryption and key sharding run locally in your browser. You can rename the downloaded <code>.enc</code> file anytime.</p>
+    <form id="encryptForm">
+      <input type="file" id="fileInput" multiple required>
+      <div id="file-list" class="file-panel"></div>
+      <div id="stage-line" class="stage-line" aria-live="polite">STAGE: IDLE</div>
+      <button type="submit" id="submit">Encrypt &amp; Download .enc</button>
+    </form>
+  </section>
+  <script type="module" src="/client/pages/encryptPage.js"></script>
+</body>
+</html>

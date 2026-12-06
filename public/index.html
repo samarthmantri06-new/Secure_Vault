@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Dashboard</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+</head>
+<body class="page-home">
+  <main class="page-shell">
+    <nav>
+      <section class="logo">SecureVault</section>
+      <section class="nav-links" id="nav-links"></section>
+    </nav>
+
+    <section class="main-layout">
+      <section class="left-column">
+        <header class="hero-section">
+          <p class="eyebrow">Client-Side Encryption Vault</p>
+          <h1>Browser-Encrypted.<br>3-of-5 Key Shards.</h1>
+          <p>
+            Files are encrypted directly in your browser using <strong>AES-256-GCM</strong>.
+            The key is split into 5 shares via <strong>Shamir's Secret Sharing</strong> (threshold 3),
+            embedded into PNG carriers using LSB steganography, and routed across 3 storage nodes.
+          </p>
+          <section class="cta-container">
+            <a href="/encrypt.html" class="btn-primary">Encrypt Files</a>
+            <a href="/decrypt.html" class="btn-secondary">Decrypt Files</a>
+          </section>
+        </header>
+
+        <section id="about" class="info-section">
+          <h2>How It Works</h2>
+          <section class="feature-container">
+            <section class="feature-box">
+              <h3>01. Browser-Only Encryption</h3>
+              <p>Plaintext files and the AES-256-GCM key never leave your browser. You download a self-describing <code>.enc</code> file that can be freely renamed.</p>
+            </section>
+            <section class="feature-box">
+              <h3>02. 3-of-5 PNG Carriers</h3>
+              <p>Each key share is framed with CRC32 integrity checks and hidden inside PNG carriers distributed across 3 isolated storage nodes.</p>
+            </section>
+            <section class="feature-box">
+              <h3>03. Allowlist Access Control</h3>
+              <p>Vault owners can allow or disallow specific registered users per vault, or delete a vault and all 5 shards permanently.</p>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script type="module">
+    import { initNavAuth } from '/client/pages/navAuth.js';
+    initNavAuth();
+  </script>
+</body>
+</html>

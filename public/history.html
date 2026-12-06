@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | History</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+</head>
+<body>
+  <nav>
+    <section class="logo"><a href="/">SecureVault</a></section>
+    <section class="nav-links" id="nav-links"></section>
+  </nav>
+  <main class="page-shell">
+    <h1>Vault Activity History</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>File</th>
+          <th>Vault ID</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </main>
+  <script type="module" src="/client/pages/historyPage.js"></script>
+</body>
+</html>

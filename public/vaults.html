@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | My Vaults &amp; Access</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+</head>
+<body>
+  <nav>
+    <section class="logo"><a href="/">SecureVault</a></section>
+    <section class="nav-links" id="nav-links"></section>
+  </nav>
+  <main class="page-shell">
+    <h1>My Vaults &amp; Allowlist</h1>
+    <p id="vaults-status" aria-live="polite"></p>
+    <section id="vaults-list"></section>
+  </main>
+  <script type="module" src="/client/pages/vaultsPage.js"></script>
+</body>
+</html>

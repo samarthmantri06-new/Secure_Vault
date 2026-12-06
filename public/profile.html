@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Profile</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/effects.css">
+</head>
+<body>
+  <nav>
+    <section class="logo"><a href="/">SecureVault</a></section>
+    <section class="nav-links" id="nav-links"></section>
+  </nav>
+  <main class="page-shell">
+    <h1>Profile: <span id="profile-username"></span></h1>
+    <p>Encrypted: <strong id="enc-count">0</strong> | Decrypted: <strong id="dec-count">0</strong></p>
+    <h2>Recent Activity</h2>
+    <ul id="recent-list"></ul>
+  </main>
+  <script type="module" src="/client/pages/profilePage.js"></script>
+</body>
+</html>

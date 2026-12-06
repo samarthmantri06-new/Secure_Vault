@@ -1,0 +1,149 @@
+.btn-primary,
+button[type='submit'] {
+  background: linear-gradient(135deg, var(--crimson), #96281b);
+  color: #fff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.btn-primary:hover,
+button[type='submit']:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-danger,
+.revoke-btn {
+  background: rgba(192, 57, 43, 0.18);
+  color: #ff8a80;
+  border: 1px solid rgba(192, 57, 43, 0.45);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-danger:hover,
+.revoke-btn:hover {
+  background: rgba(192, 57, 43, 0.35);
+}
+
+.feature-box,
+.vault-card,
+#upload-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  backdrop-filter: blur(10px);
+}
+
+#upload-section {
+  max-width: 680px;
+  margin: 40px auto;
+}
+
+#upload-section h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--sub);
+  margin-bottom: 20px;
+}
+
+.stage-line {
+  font-family: monospace;
+  font-size: 0.88rem;
+  color: #a5d6a7;
+  margin: 14px 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.file-panel {
+  margin: 12px 0;
+  color: var(--sub);
+  font-size: 0.9rem;
+}
+
+.vault-card {
+  margin-bottom: 18px;
+}
+
+.vault-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vault-id-mono {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--sub);
+}
+
+.allowlist-users {
+  list-style: none;
+  margin: 10px 0 14px;
+}
+
+.allowlist-users li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.grant-form {
+  display: flex;
+  gap: 10px;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='file'] {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--sub);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
