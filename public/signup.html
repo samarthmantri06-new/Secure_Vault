@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Sign Up</title>
+  <link rel="stylesheet" href="/static/css1.css">
+  <link rel="stylesheet" href="/static/vault-effects.css">
+</head>
+<body class="page-auth">
+  <section class="auth-card">
+    <h1>Create Account</h1>
+    <p id="auth-error" class="error-msg"></p>
+    <form id="signupForm">
+      <label for="username">Username (3-32 chars: letters, numbers, _)</label>
+      <input type="text" id="username" name="username" required>
+      <label for="password">Password (8+ chars, upper, number, symbol)</label>
+      <input type="password" id="password" name="password" required>
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already registered? <a href="/login.html">Login</a></p>
+  </section>
+  <script type="module" src="/client/pages/authPage.js"></script>
+</body>
+</html>

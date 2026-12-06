@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Login</title>
+  <link rel="stylesheet" href="/static/css1.css">
+  <link rel="stylesheet" href="/static/vault-effects.css">
+</head>
+<body class="page-auth">
+  <section class="auth-card">
+    <h1>Login to SecureVault</h1>
+    <p id="auth-error" class="error-msg"></p>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>Need an account? <a href="/signup.html">Sign up</a></p>
+  </section>
+  <script type="module" src="/client/pages/authPage.js"></script>
+</body>
+</html>
