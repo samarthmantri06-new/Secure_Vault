@@ -16,17 +16,20 @@ export function createLocalNode(dirPath) {
       await fs.mkdir(dirPath, { recursive: true });
       const entries = await fs.readdir(dirPath);
       const prefix = `${vaultId}_k`;
-      return entries.filter((name) => name.startsWith(prefix) && name.endsWith('.png'));
+      return entries
+        .filter((name) => name.startsWith(prefix) && name.endsWith('.png'))
+        .map((name) => ({ name }));
     },
 
-    async readShard(filename) {
+    async readShard(file) {
+      const filename = typeof file === 'string' ? file : file.name;
       return fs.readFile(path.join(dirPath, filename));
     },
 
     async deleteVaultShards(vaultId) {
       const files = await this.listVaultShards(vaultId);
       await Promise.all(
-        files.map((name) => fs.rm(path.join(dirPath, name), { force: true }))
+        files.map((f) => fs.rm(path.join(dirPath, f.name), { force: true }))
       );
       return files.length;
     },

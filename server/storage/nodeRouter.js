@@ -1,13 +1,26 @@
 import { createLocalNode } from './localNode.js';
+import { createGdriveNode } from './gdriveNode.js';
+import { createDropboxNode } from './dropboxNode.js';
 
-export function createNodeRouter({ storageMode, storageDirs }) {
-  if (storageMode !== 'local') {
-    throw new Error(`STORAGE_MODE="${storageMode}" is not enabled yet; use "local" for Phase 3–6`);
-  }
-
-  const nodeA = createLocalNode(storageDirs.nodeA);
-  const nodeB = createLocalNode(storageDirs.nodeB);
+export function createNodeRouter({ storageMode = 'local', storageDirs, cloud = {}, fetchImpl = fetch }) {
   const nodeC = createLocalNode(storageDirs.nodeC);
+  const nodeA =
+    storageMode === 'cloud'
+      ? createGdriveNode({
+          folderId: cloud.driveFolderId,
+          clientSecretPath: cloud.googleClientSecretPath,
+          tokenPath: cloud.googleTokenPath,
+          fetchImpl,
+        })
+      : createLocalNode(storageDirs.nodeA);
+
+  const nodeB =
+    storageMode === 'cloud'
+      ? createDropboxNode({
+          secretsPath: cloud.dropboxSecretsPath,
+          fetchImpl,
+        })
+      : createLocalNode(storageDirs.nodeB);
 
   function pickNode(shareIndex) {
     if (shareIndex <= 2) return nodeA;
@@ -33,10 +46,10 @@ export function createNodeRouter({ storageMode, storageDirs }) {
       const nodes = [nodeA, nodeB, nodeC];
       const results = [];
       for (const node of nodes) {
-        const names = await node.listVaultShards(vaultId);
-        for (const name of names) {
-          const buf = await node.readShard(name);
-          results.push({ filename: name, data: buf.toString('base64') });
+        const files = await node.listVaultShards(vaultId);
+        for (const file of files) {
+          const buf = await node.readShard(file);
+          results.push({ filename: file.name, data: buf.toString('base64') });
         }
       }
       return results;
