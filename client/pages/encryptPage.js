@@ -1,4 +1,5 @@
 import { initNavAuth } from './navAuth.js';
+import { createFileQueue } from './fileQueue.js';
 import { encryptFileInBrowser } from '../flows/encryptFlow.js';
 
 await initNavAuth({ requireLogin: true });
@@ -7,21 +8,24 @@ const form = document.getElementById('encryptForm');
 const input = document.getElementById('fileInput');
 const stageEl = document.getElementById('stage-line');
 const listEl = document.getElementById('file-list');
-
-input?.addEventListener('change', () => {
-  listEl.innerHTML = Array.from(input.files).map((f) => `<div>${f.name} (${f.size} bytes)</div>`).join('');
-});
+const queue = createFileQueue(input, listEl);
 
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const files = Array.from(input.files || []);
-  if (!files.length) return;
+  const files = queue.getFiles();
+  if (!files.length) {
+    stageEl.textContent = 'Please select at least one file.';
+    return;
+  }
   try {
-    for (const file of files) {
-      await encryptFileInBrowser(file, (msg) => {
-        stageEl.textContent = msg;
+    for (let i = 0; i < files.length; i++) {
+      await encryptFileInBrowser(files[i], (msg) => {
+        stageEl.textContent = `[${i + 1}/${files.length}] ${msg}`;
       });
+      if (i < files.length - 1) await new Promise((r) => setTimeout(r, 300));
     }
+    stageEl.textContent = `Completed ${files.length} file(s).`;
+    queue.clear();
   } catch (err) {
     stageEl.textContent = `Error: ${err.message}`;
   }
