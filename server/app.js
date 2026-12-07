@@ -10,6 +10,7 @@ import { createHistoryRoutes } from './routes/historyRoutes.js';
 
 export function createApp({ config, userRepo, vaultRepo, accessRepo, historyRepo, nodeRouter }) {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(express.json());
   app.use(createSessionMiddleware(config));
