@@ -11,17 +11,26 @@
 </head>
 <body class="page-auth">
   <section class="auth-card">
-    <h1>Login to SecureVault</h1>
+    <p class="auth-eyebrow">SecureVault</p>
+    <h1>Welcome Back</h1>
     <p id="auth-error" class="error-msg"></p>
     <form id="loginForm">
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" required>
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" required>
-      <button type="submit">Login</button>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <button type="submit">Sign In</button>
     </form>
-    <p>Need an account? <a href="/signup.html">Sign up</a></p>
+    <p class="auth-footer">Need an account? <a href="/signup.html">Create one</a></p>
   </section>
   <script type="module" src="/client/pages/authPage.js"></script>
+  <script type="module" src="/client/pages/passwordToggle.js"></script>
 </body>
 </html>

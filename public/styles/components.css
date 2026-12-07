@@ -119,12 +119,21 @@ button[type='submit']:hover {
 input[type='text'],
 input[type='password'],
 input[type='file'] {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--line);
+  background: rgba(8, 8, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text);
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: 11px 14px;
+  border-radius: 10px;
   width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input[type='text']:focus,
+input[type='password']:focus {
+  border-color: var(--crimson-hover);
+  background: rgba(12, 12, 22, 0.88);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25);
 }
 
 table {
