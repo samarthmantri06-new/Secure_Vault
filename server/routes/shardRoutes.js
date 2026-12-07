@@ -38,7 +38,9 @@ export function createShardRoutes({ vaultRepo, accessRepo, historyRepo, nodeRout
       }
       const allowed = await accessRepo.canUserAccessVault(vaultId, req.session.userId);
       if (!allowed) {
-        return res.status(403).json({ error: 'Access denied for this vault' });
+        return res.status(403).json({
+          error: `Access denied for vault ${vaultId} (signed in as ${req.session.username})`,
+        });
       }
       const shards = await nodeRouter.fetchShards(vaultId);
       return res.json({ vaultId, shards });
