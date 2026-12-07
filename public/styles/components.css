@@ -1,87 +1,120 @@
 .btn-primary,
 button[type='submit'] {
-  background: linear-gradient(135deg, var(--crimson), #96281b);
+  background: linear-gradient(135deg, var(--crimson-hover), #8e1c14);
   color: #fff;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 24px;
+  border-radius: 10px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: transform 0.15s, filter 0.2s;
+  box-shadow: 0 8px 24px rgba(192, 57, 43, 0.32);
+  transition: transform 0.15s, filter 0.2s, box-shadow 0.2s;
 }
 
 .btn-primary:hover,
 button[type='submit']:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(231, 76, 60, 0.44);
 }
 
 .btn-secondary {
-  border: 1px solid var(--line);
-  background: var(--card);
-  padding: 11px 22px;
-  border-radius: 8px;
+  border: 1px solid var(--line-bright);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px 24px;
+  border-radius: 10px;
   font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--violet);
+  background: rgba(108, 52, 131, 0.22);
+  transform: translateY(-2px);
 }
 
 .btn-danger,
 .revoke-btn {
-  background: rgba(192, 57, 43, 0.18);
+  background: rgba(192, 57, 43, 0.16);
   color: #ff8a80;
   border: 1px solid rgba(192, 57, 43, 0.45);
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .btn-danger:hover,
 .revoke-btn:hover {
-  background: rgba(192, 57, 43, 0.35);
+  background: rgba(192, 57, 43, 0.36);
+  border-color: var(--crimson-hover);
 }
 
 .feature-box,
 .vault-card,
 #upload-section {
-  background: var(--card);
+  background: linear-gradient(180deg, rgba(22, 22, 36, 0.78), rgba(12, 12, 22, 0.86));
   border: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius);
-  padding: 22px;
-  backdrop-filter: blur(10px);
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.feature-box:hover {
+  border-color: rgba(231, 76, 60, 0.45);
+  transform: translateY(-3px);
+}
+
+.feature-box h3 {
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.feature-box p {
+  color: var(--sub);
+  font-size: 0.94rem;
 }
 
 #upload-section {
-  max-width: 680px;
-  margin: 40px auto;
+  max-width: 700px;
+  margin: 48px auto;
+  border-top: 2px solid var(--crimson);
 }
 
 #upload-section h1 {
+  font-size: 1.9rem;
   margin-bottom: 8px;
 }
 
 .subtitle {
   color: var(--sub);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .stage-line {
-  font-family: monospace;
-  font-size: 0.88rem;
-  color: #a5d6a7;
-  margin: 14px 0;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 8px;
-  border: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: #80e27e;
+  margin: 16px 0;
+  padding: 12px 14px;
+  background: rgba(4, 6, 12, 0.72);
+  border-radius: 10px;
+  border: 1px solid rgba(128, 226, 126, 0.22);
 }
 
 .file-panel {
-  margin: 12px 0;
+  margin: 14px 0;
   color: var(--sub);
   font-size: 0.9rem;
 }
 
 .vault-card {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .vault-card-head {
@@ -89,25 +122,25 @@ button[type='submit']:hover {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .vault-id-mono {
-  font-family: monospace;
   font-size: 0.8rem;
   color: var(--sub);
+  margin-top: 2px;
 }
 
 .allowlist-users {
   list-style: none;
-  margin: 10px 0 14px;
+  margin: 10px 0 16px;
 }
 
 .allowlist-users li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -119,40 +152,62 @@ button[type='submit']:hover {
 input[type='text'],
 input[type='password'],
 input[type='file'] {
-  background: rgba(8, 8, 16, 0.65);
+  background: rgba(8, 8, 16, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text);
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: 10px;
   width: 100%;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
+input[type='file'] {
+  border-style: dashed;
+  padding: 16px;
+  cursor: pointer;
+}
+
+input[type='file']::file-selector-button {
+  background: rgba(192, 57, 43, 0.22);
+  color: #fff;
+  border: 1px solid rgba(192, 57, 43, 0.55);
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-right: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 input[type='text']:focus,
-input[type='password']:focus {
+input[type='password']:focus,
+input[type='file']:focus {
   border-color: var(--crimson-hover);
-  background: rgba(12, 12, 22, 0.88);
+  background: rgba(12, 12, 22, 0.92);
   box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 18px;
+  margin-top: 20px;
   background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
+  backdrop-filter: blur(14px);
 }
 
 th, td {
-  padding: 12px 14px;
+  padding: 13px 16px;
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
 
 th {
   color: var(--sub);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.03);
 }
